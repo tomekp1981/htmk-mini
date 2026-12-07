@@ -1,0 +1,29 @@
+{
+    "env": [
+	{
+	    "HTMKMINI": "$HOUDINI_PACKAGE_PATH/htmk-mini"
+	},
+	{
+	    "HOUDINI_PYTHONWARNINGS": "ignore"
+	},
+	{
+	    "PYTHONPATH":
+	    [
+		"$HTMKMINI/python",
+		{
+		    "method": "append"
+		}
+	    ]
+	},
+	{
+	    "HOUDINI_MENU_PATH":
+	    [
+		"$HTMKMINI/menus",
+		{
+		    "method": "append"
+		}
+	    ]
+	}
+    ],
+    "path": "$HTMKMINI"
+}
