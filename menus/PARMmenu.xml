@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<menuDocument>
+  <menu>
+    <separatorItem/>
+    <scriptItem id="h.py.tmk.parmsplit">
+	  <label>Split/Join (with Alt) string to multiple/single line(s)</label>
+      <scriptCode><![CDATA[
+parms = kwargs.get("parms", ())
+for parm in parms:
+    val = parm.eval()
+    if isinstance(val, str):
+        if kwargs['altclick']:
+            newval = ' '.join(val.split('\n'))
+        else:
+            newval = '\n'.join(val.split(' '))
+        parm.set(newval)
+      ]]></scriptCode>
+    </scriptItem>
+
+    <scriptItem id="h.py.tmk.parmeditmultiline">
+      <label>Edit multiline</label>
+      <scriptCode><![CDATA[
+parms = kwargs.get("parms", ())
+for parm in parms:
+    val = parm.eval()
+    if isinstance(val, str):
+        if kwargs['altclick']:
+            newval = ' '.join(val.split('\n'))
+        else:
+            newval = '\n'.join(val.split(' '))
+        parm.set(newval)
+        hou.ui.openParameterExpressionEditor(parm)
+    ]]></scriptCode>
+    </scriptItem>
+
+    <separatorItem/>
+    
+    <scriptItem>
+      <label>[PLACEHOLDER] Make path UDIM compliant</label>
+      <scriptCode><![CDATA[import htmk.parmtoudim as mod; mod.main(kwargs)]]></scriptCode>
+    </scriptItem>
+
+    <scriptItem>
+      <label>[PLACEHOLDER] Explore path</label>
+      <scriptCode><![CDATA[import htmk.exploreparm as mod; mod.main(kwargs)]]></scriptCode>
+    </scriptItem>
+
+    <scriptItem>
+      <label>[PLACEHOLDER] Show image</label>
+      <scriptCode><![CDATA[import htmk.parmdisplayimage as mod; mod.main(kwargs)]]></scriptCode>
+    </scriptItem>
+
+  </menu>
+</menuDocument>

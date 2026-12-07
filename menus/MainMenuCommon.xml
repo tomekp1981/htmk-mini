@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<mainMenu>
+<menuBar>
+
+<subMenu id="htmkmini.menu">
+<label>HTMK-mini</label>
+
+<scriptItem>
+<label>Save next AYON version</label>
+<scriptCode><![CDATA[import htmk.ayonsavenextversion as mod; mod.main()]]></scriptCode>
+</scriptItem>
+
+<scriptItem>
+<label>Open Scene Graph</label>
+<scriptCode><![CDATA[import htmk.openscenegraph as mod; mod.main()]]></scriptCode>
+</scriptItem>
+
+<scriptItem>
+<label>Set light group</label>
+<scriptCode><![CDATA[import htmk.setlightgroup as mod; mod.main()]]></scriptCode>
+</scriptItem>
+
+</subMenu>
+
+</menuBar>
+</mainMenu>
