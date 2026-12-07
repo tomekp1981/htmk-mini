@@ -7,17 +7,17 @@
 
 <scriptItem>
 <label>Save next AYON version</label>
-<scriptCode><![CDATA[import htmk.ayonsavenextversion as mod; mod.main()]]></scriptCode>
+<scriptCode><![CDATA[import htmkmini.ayonsavenextversion as mod; mod.main()]]></scriptCode>
 </scriptItem>
 
 <scriptItem>
 <label>Open Scene Graph</label>
-<scriptCode><![CDATA[import htmk.openscenegraph as mod; mod.main()]]></scriptCode>
+<scriptCode><![CDATA[import htmkmini.openscenegraph as mod; mod.main()]]></scriptCode>
 </scriptItem>
 
 <scriptItem>
 <label>Set light group</label>
-<scriptCode><![CDATA[import htmk.setlightgroup as mod; mod.main()]]></scriptCode>
+<scriptCode><![CDATA[import htmkmini.setlightgroup as mod; mod.main()]]></scriptCode>
 </scriptItem>
 
 </subMenu>

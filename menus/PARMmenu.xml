@@ -56,12 +56,12 @@ for parm in parms:
 
     <scriptItem>
       <label>[PLACEHOLDER] Explore path</label>
-      <scriptCode><![CDATA[import htmk.exploreparm as mod; mod.main(kwargs)]]></scriptCode>
+      <scriptCode><![CDATA[import htmkmini.exploreparm as mod; mod.main(kwargs)]]></scriptCode>
     </scriptItem>
 
     <scriptItem>
       <label>[PLACEHOLDER] Show image</label>
-      <scriptCode><![CDATA[import htmk.parmdisplayimage as mod; mod.main(kwargs)]]></scriptCode>
+      <scriptCode><![CDATA[import htmkmini.parmdisplayimage as mod; mod.main(kwargs)]]></scriptCode>
     </scriptItem>
 
   </menu>
