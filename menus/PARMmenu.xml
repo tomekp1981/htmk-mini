@@ -36,8 +36,22 @@ for parm in parms:
     <separatorItem/>
     
     <scriptItem>
-      <label>[PLACEHOLDER] Make path UDIM compliant</label>
-      <scriptCode><![CDATA[import htmk.parmtoudim as mod; mod.main(kwargs)]]></scriptCode>
+      <label>Make path UDIM compliant</label>
+	  <scriptCode><![CDATA[
+import os
+import re
+import hou
+
+parms = kwargs.get("parms", ())
+for parm in parms:
+    filename = parm.rawValue()
+    basename, ex = os.path.splitext(filename)
+    if not re.match(r'.*\.1[0-9][0-9][0-9]', basename):
+        continue
+    newname = basename[:-4] + '<udim>' + ex
+    parm.set(newname)
+    hou.ui.setStatusMessage('Filename changed to %s' % os.path.basename(newname))
+]]></scriptCode>
     </scriptItem>
 
     <scriptItem>
