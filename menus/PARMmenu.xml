@@ -3,16 +3,25 @@
   <menu>
     <separatorItem/>
     <scriptItem id="h.py.tmk.parmsplit">
-      <label>Split/Join (with Alt) string to multiple/single line(s)</label>
+      <label>Split string to multiple lines</label>
       <scriptCode><![CDATA[
 parms = kwargs.get("parms", ())
 for parm in parms:
     val = parm.eval()
     if isinstance(val, str):
-        if kwargs['altclick']:
-            newval = ' '.join(val.split('\n'))
-        else:
-            newval = '\n'.join(val.split(' '))
+        newval = '\n'.join(val.split(' '))
+        parm.set(newval)
+      ]]></scriptCode>
+    </scriptItem>
+
+    <scriptItem id="h.py.tmk.parmjoin">
+      <label>Join string to single line</label>
+      <scriptCode><![CDATA[
+parms = kwargs.get("parms", ())
+for parm in parms:
+    val = parm.eval()
+    if isinstance(val, str):
+        newval = ' '.join(val.split('\n'))
         parm.set(newval)
       ]]></scriptCode>
     </scriptItem>
@@ -24,39 +33,13 @@ parms = kwargs.get("parms", ())
 for parm in parms:
     val = parm.eval()
     if isinstance(val, str):
-        if kwargs['altclick']:
-            newval = ' '.join(val.split('\n'))
-        else:
-            newval = '\n'.join(val.split(' '))
+        newval = '\n'.join(val.split(' '))
         parm.set(newval)
         hou.ui.openParameterExpressionEditor(parm)
     ]]></scriptCode>
     </scriptItem>
 
     <separatorItem/>
-
-    <scriptItem>
-      <label>Make path UDIM compliant</label>
-      <scriptCode><![CDATA[
-import os
-import re
-import hou
-
-parms = kwargs.get("parms", ())
-for parm in parms:
-    filename = parm.rawValue()
-    basename, ex = os.path.splitext(filename)
-    if re.match(r'.*\.1[0-9][0-9][0-9]', basename):
-        newname = basename[:-4] + '<udim>' + ex
-        parm.set(newname)
-        hou.ui.setStatusMessage('Filename changed to %s' % os.path.basename(newname))
-        continue
-    if '$F4' in basename:
-        newname = basename.replace('$F4', '<udim>') + ex
-        parm.set(newname)
-        hou.ui.setStatusMessage('Filename changed to %s' % os.path.basename(newname))
-]]></scriptCode>
-    </scriptItem>
 
     <scriptItem>
       <label>Explore path</label>
@@ -67,13 +50,82 @@ mod.main(kwargs)
 ]]></scriptCode>
     </scriptItem>
 
-    <scriptItem>
-      <label>[PLACEHOLDER] Show image</label>
-      <scriptCode><![CDATA[
-import htmkmini.parmdisplayimage as mod;
-mod.main(kwargs)
-]]></scriptCode>
-    </scriptItem>
+    <separatorItem/>
+
+    <scriptMenuStripDynamic id="tmkParmDynamicMenu">
+        <contentsScriptCode>
+            <![CDATA[
+import os
+
+
+def isimage(filename):
+    _, ex = os.path.splitext(filename)
+    ex = ex.lower()
+    if ex in ['.exr', '.tx', '.png', '.jpg', '.rat', '.hdr', '.tga', '.tif', '.tiff', '.bmp']:
+        return True
+    return False
+
+
+parms = kwargs.get("parms", ())
+menuitems = []
+lpemenu = False
+imagemenu = False
+for parm in parms:
+    val = parm.eval()
+    # print("parm type:", parm.node().type())
+    # print("parm name:", parm.name())
+    if not imagemenu and isimage(val):
+        imagemenu = True
+        menuitems.extend(["udim", "Make path UDIM compliant"])
+        menuitems.extend(["showimage", "Show image"])
+    if not lpemenu and 'rendervar' in parm.node().type().name() and parm.name() == 'sourceName':
+        lpemenu = True
+        menuitems.extend(["lpe-specperlight", "LPE: Specular per light"])
+        menuitems.extend(["lpe-volperlight", "LPE: Volume per light"])
+        menuitems.extend(["lpe-cheatsheet", "LPE: Cheatsheet"])
+return menuitems
+                ]]>
+        </contentsScriptCode>
+
+        <scriptCode>
+<![CDATA[
+import hou
+
+import os
+import re
+
+def makeudim(kwargs):
+    parms = kwargs.get("parms", ())
+    for parm in parms:
+        filename = parm.rawValue()
+        basename, ex = os.path.splitext(filename)
+        if re.match(r'.*\.1[0-9][0-9][0-9]', basename):
+            newname = basename[:-4] + '<udim>' + ex
+            parm.set(newname)
+            hou.ui.setStatusMessage('Filename changed to %s' % os.path.basename(newname))
+            continue
+        if '$F4' in basename:
+            newname = basename.replace('$F4', '<udim>') + ex
+            parm.set(newname)
+            hou.ui.setStatusMessage('Filename changed to %s' % os.path.basename(newname))
+
+
+selected_token = kwargs["selectedtoken"]
+selected_label = kwargs["selectedlabel"]
+
+parms = kwargs.get("parms", ())
+for parm in parms:
+    if selected_token == "udim":
+        makeudim(kwargs)
+    elif selected_token == "lpe-specperlight":
+        parm.set("CS*<L.'tag'>")
+    elif selected_token == "lpe-volperlight":
+        parm.set("CV<L.'tag'>")
+    elif selected_token == "lpe-cheatsheet":
+        hou.ui.displayMessage("Not yet implemented")
+]]>
+        </scriptCode>
+    </scriptMenuStripDynamic>
 
   </menu>
 </menuDocument>
