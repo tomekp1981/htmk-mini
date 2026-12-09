@@ -24,6 +24,10 @@ def tocamelcase(msg):
     return res
 
 
+def tounderscores(msg):
+    return msg.replace(' ', '_')
+
+
 class MyMenu(QDialog):
     def __init__(self, parent) -> None:
         super(MyMenu, self).__init__(parent)
@@ -68,7 +72,7 @@ class MyMenu(QDialog):
             print(e)
 
     def setlightgroup(self):
-        tag = tocamelcase(self.textfield.currentText())
+        tag = tounderscores(self.textfield.currentText())
         for light in [ i for i in hou.selectedNodes() if 'light' in i.type().name().lower() ]:
             light.parm('xn__inputskarmalightlpetag_control_xpbff').set('set')
             light.parm('xn__inputskarmalightlpetag_wcbff').set(tag)
