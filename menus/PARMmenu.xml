@@ -2,53 +2,111 @@
 <menuDocument>
   <menu>
     <separatorItem/>
-    <scriptItem id="h.py.tmk.parmsplit">
-      <label>Split string to multiple lines</label>
-      <scriptCode><![CDATA[
-parms = kwargs.get("parms", ())
-for parm in parms:
-    val = parm.eval()
-    if isinstance(val, str):
-        newval = '\n'.join(val.split(' '))
-        parm.set(newval)
-      ]]></scriptCode>
-    </scriptItem>
 
-    <scriptItem id="h.py.tmk.parmjoin">
-      <label>Join string to single line</label>
-      <scriptCode><![CDATA[
-parms = kwargs.get("parms", ())
-for parm in parms:
-    val = parm.eval()
-    if isinstance(val, str):
-        newval = ' '.join(val.split('\n'))
-        parm.set(newval)
-      ]]></scriptCode>
-    </scriptItem>
+    <scriptMenuStripDynamic id="tmkParmDynamicMenuMultiline">
+        <contentsScriptCode>
+            <![CDATA[
+import os
+import hou
 
-    <scriptItem id="h.py.tmk.parmeditmultiline">
-      <label>Edit multiline</label>
-      <scriptCode><![CDATA[
 parms = kwargs.get("parms", ())
+menuitems = []
+lpemenu = False
+imagemenu = False
+strmenu = False
 for parm in parms:
     val = parm.eval()
-    if isinstance(val, str):
-        newval = '\n'.join(val.split(' '))
-        parm.set(newval)
-        hou.ui.openParameterExpressionEditor(parm)
-    ]]></scriptCode>
-    </scriptItem>
+    if not strmenu and isinstance(val, str):
+        strmenu = True
+        menuitems.extend(["edit", "Edit multiline"])
+        menuitems.extend(["split", "Split to multiple lines"])
+        menuitems.extend(["join", "Join multiple lines"])
+        break
+return menuitems
+                ]]>
+        </contentsScriptCode>
+        <scriptCode>
+<![CDATA[
+import hou
+
+def editmultiline(kwargs):
+    parms = kwargs.get("parms", ())
+    for parm in parms:
+        val = parm.eval()
+        if isinstance(val, str):
+            newval = '\n'.join(val.split(' '))
+            parm.set(newval)
+            hou.ui.openParameterExpressionEditor(parm)
+
+def joinlines(kwargs):
+    parms = kwargs.get("parms", ())
+    for parm in parms:
+        val = parm.eval()
+        if isinstance(val, str):
+            newval = ' '.join(val.split('\n'))
+            parm.set(newval)
+
+def splitline(kwargs):
+    parms = kwargs.get("parms", ())
+    for parm in parms:
+        val = parm.eval()
+        if isinstance(val, str):
+            newval = '\n'.join(val.split(' '))
+            parm.set(newval)
+
+selected_token = kwargs["selectedtoken"]
+selected_label = kwargs["selectedlabel"]
+
+parms = kwargs.get("parms", ())
+for parm in parms:
+    if selected_token == "split":
+        splitline(kwargs)
+    elif selected_token == "join":
+        joinlines(kwargs)
+    elif selected_token == "edit":
+        editmultiline(kwargs)
+]]>
+        </scriptCode>
+    </scriptMenuStripDynamic>
 
     <separatorItem/>
 
-    <scriptItem>
-      <label>Explore path</label>
-      <scriptCode><![CDATA[
-import htmkmini.exploreparm as mod
-print('Exploring...')
-mod.main(kwargs)
-]]></scriptCode>
-    </scriptItem>
+    <scriptMenuStripDynamic id="tmkParmDynamicMenuVisit">
+        <contentsScriptCode>
+            <![CDATA[
+import os
+import hou
+
+parms = kwargs.get("parms", ())
+menuitems = []
+strmenu = False
+for parm in parms:
+    val = parm.eval()
+    if not strmenu and isinstance(val, str):
+        strmenu = True
+        menuitems.extend(["visit", "Visit location"])
+        break
+return menuitems
+                ]]>
+        </contentsScriptCode>
+        <scriptCode>
+<![CDATA[
+import hou
+
+def visit(kwargs):
+    import htmkmini.exploreparm as mod
+    mod.main(kwargs)
+
+selected_token = kwargs["selectedtoken"]
+selected_label = kwargs["selectedlabel"]
+
+parms = kwargs.get("parms", ())
+for parm in parms:
+    if selected_token == "visit":
+        visit(kwargs)
+]]>
+        </scriptCode>
+    </scriptMenuStripDynamic>
 
     <separatorItem/>
 
@@ -56,7 +114,32 @@ mod.main(kwargs)
         <contentsScriptCode>
             <![CDATA[
 import os
+import hou
 
+def editmultiline(kwargs):
+    parms = kwargs.get("parms", ())
+    for parm in parms:
+        val = parm.eval()
+        if isinstance(val, str):
+            newval = '\n'.join(val.split(' '))
+            parm.set(newval)
+            hou.ui.openParameterExpressionEditor(parm)
+
+def joinlines(kwargs):
+    parms = kwargs.get("parms", ())
+    for parm in parms:
+        val = parm.eval()
+        if isinstance(val, str):
+            newval = ' '.join(val.split('\n'))
+            parm.set(newval)
+
+def splitline(kwargs):
+    parms = kwargs.get("parms", ())
+    for parm in parms:
+        val = parm.eval()
+        if isinstance(val, str):
+            newval = '\n'.join(val.split(' '))
+            parm.set(newval)
 
 def isimage(filename):
     if isinstance(filename, str):
@@ -65,7 +148,6 @@ def isimage(filename):
         if ex in ['.exr', '.tx', '.png', '.jpg', '.rat', '.hdr', '.tga', '.tif', '.tiff', '.bmp']:
             return True
     return False
-
 
 parms = kwargs.get("parms", ())
 menuitems = []
@@ -88,11 +170,9 @@ for parm in parms:
 return menuitems
                 ]]>
         </contentsScriptCode>
-
         <scriptCode>
 <![CDATA[
 import hou
-
 import os
 import re
 
@@ -110,7 +190,6 @@ def makeudim(kwargs):
             newname = basename.replace('$F4', '<udim>') + ex
             parm.set(newname)
             hou.ui.setStatusMessage('Filename changed to %s' % os.path.basename(newname))
-
 
 selected_token = kwargs["selectedtoken"]
 selected_label = kwargs["selectedlabel"]
