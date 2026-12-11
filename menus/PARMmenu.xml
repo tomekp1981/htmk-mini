@@ -59,10 +59,11 @@ import os
 
 
 def isimage(filename):
-    _, ex = os.path.splitext(filename)
-    ex = ex.lower()
-    if ex in ['.exr', '.tx', '.png', '.jpg', '.rat', '.hdr', '.tga', '.tif', '.tiff', '.bmp']:
-        return True
+    if isinstance(filename, str):
+        _, ex = os.path.splitext(filename)
+        ex = ex.lower()
+        if ex in ['.exr', '.tx', '.png', '.jpg', '.rat', '.hdr', '.tga', '.tif', '.tiff', '.bmp']:
+            return True
     return False
 
 
@@ -74,15 +75,16 @@ for parm in parms:
     val = parm.eval()
     # print("parm type:", parm.node().type())
     # print("parm name:", parm.name())
-    if not imagemenu and isimage(val):
-        imagemenu = True
-        menuitems.extend(["udim", "Make path UDIM compliant"])
-        menuitems.extend(["showimage", "Show image"])
-    if not lpemenu and 'rendervar' in parm.node().type().name() and parm.name() == 'sourceName':
-        lpemenu = True
-        menuitems.extend(["lpe-specperlight", "LPE: Specular per light"])
-        menuitems.extend(["lpe-volperlight", "LPE: Volume per light"])
-        menuitems.extend(["lpe-cheatsheet", "LPE: Cheatsheet"])
+    if isinstance(val, str):
+        if not imagemenu and isimage(val):
+            imagemenu = True
+            menuitems.extend(["udim", "Make path UDIM compliant"])
+            menuitems.extend(["showimage", "Show image"])
+        if not lpemenu and 'rendervar' in parm.node().type().name() and parm.name() == 'sourceName':
+            lpemenu = True
+            menuitems.extend(["lpe-specperlight", "LPE: Specular per light"])
+            menuitems.extend(["lpe-volperlight", "LPE: Volume per light"])
+            menuitems.extend(["lpe-cheatsheet", "LPE: Cheatsheet"])
 return menuitems
                 ]]>
         </contentsScriptCode>
