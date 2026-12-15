@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<menuDocument>
+  <menu>
+    <scriptItem id="h.py.opmenu.tmksetlighttag">
+      <label>Set light tag</label>
+      <scriptPath>$HOME/scripts/first_script.py</scriptPath>
+    </scriptItem>
+  </menu>
+</menuDocument>
+
