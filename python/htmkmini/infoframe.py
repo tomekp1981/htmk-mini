@@ -23,8 +23,11 @@ class MyMenu(QDialog):
         self.textfield.setReadOnly(True)
         self.textfield.setHidden(True)
         # self.mainlayout.addWidget(self.label)
+        self.boldfont = QFont()
+        self.boldfont.setBold(True)
         self.label = QLabel('Info')
         self.grid = QGridLayout()
+        self.grid.setColumnMinimumWidth(1, 100)
         self.mainlayout.addWidget(self.label)
         self.mainlayout.addLayout(self.grid)
         self.mainlayout.addWidget(self.textfield)
@@ -102,30 +105,46 @@ class MyMenu(QDialog):
 
         lbl = QLabel('Karma tag:  ')
         tag = QLabel(ktag)
-        btn = QToolButton()
-        btn.setText('Copy')
+        # btn = QToolButton()
+        # btn.setText('Copy')
         self.grid.addWidget(lbl, row, 0)
         self.grid.addWidget(tag, row, 1)
-        self.grid.addWidget(btn, row, 2)
+        # self.grid.addWidget(btn, row, 2)
         row += 1
 
         lbl = QLabel('Arnold tag: ')
         tag = QLabel(atag)
-        btn = QToolButton()
-        btn.setText('Copy')
+        # btn = QToolButton()
+        # btn.setText('Copy')
         self.grid.addWidget(lbl, row, 0)
         self.grid.addWidget(tag, row, 1)
-        self.grid.addWidget(btn, row, 2)
+        # self.grid.addWidget(btn, row, 2)
         row += 1
+
+    def pruneinfo(self, nodeunder):
+        self.label.setText('Prune info')
+        self.label.setFont(self.boldfont)
+
+        prims = nodeunder.parm('primpattern1').eval()
+        prims = '\n'.join(prims.split(' '))
+
+        lbl = QLabel('Primitives:')
+        lbl.setFont(self.boldfont)
+        self.grid.addWidget(lbl, 0, 0)
+        self.textfield.setVisible(True)
+        self.textfield.setPlainText(prims)
+
 
     def lightinfo(self, nodeunder, nodeundertype):
         self.label.setText('Light info')
+        self.label.setFont(self.boldfont)
         row = 0
         if 'dome' in nodeundertype:
             file = nodeunder.parm('xn__inputstexturefile_r3ah').eval()
             if file:
                 lbl = QLabel('Texture:  ')
                 tag = QLabel(os.path.basename(file))
+                tag.setFont(self.boldfont)
                 btn = QToolButton()
                 btn.setText('View')
                 self.grid.addWidget(lbl, row, 0)
@@ -137,20 +156,22 @@ class MyMenu(QDialog):
 
         lbl = QLabel('Karma tag:  ')
         tag = QLabel(ktag)
-        btn = QToolButton()
-        btn.setText('Copy')
+        tag.setFont(self.boldfont)
+        # btn = QToolButton()
+        # btn.setText('Copy')
         self.grid.addWidget(lbl, row, 0)
         self.grid.addWidget(tag, row, 1)
-        self.grid.addWidget(btn, row, 2)
+        # self.grid.addWidget(btn, row, 2)
         row += 1
 
-        lbl = QLabel('Arnold tag: ')
+        lbl = QLabel('Arnold tag:  ')
         tag = QLabel(atag)
-        btn = QToolButton()
-        btn.setText('Copy')
+        tag.setFont(self.boldfont)
+        # btn = QToolButton()
+        # btn.setText('Copy')
         self.grid.addWidget(lbl, row, 0)
         self.grid.addWidget(tag, row, 1)
-        self.grid.addWidget(btn, row, 2)
+        # self.grid.addWidget(btn, row, 2)
         row += 1
 
     def process(self):
@@ -179,6 +200,8 @@ class MyMenu(QDialog):
                     nodeundertype = nodeunder.type().name()
                     if 'light' in nodeundertype:
                         self.lightinfo(nodeunder, nodeundertype)
+                    elif nodeundertype == 'prune':
+                        self.pruneinfo(nodeunder)
 
             # get material:binding relationship, then targets
         else:
