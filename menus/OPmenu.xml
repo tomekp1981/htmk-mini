@@ -1,10 +1,156 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <menuDocument>
   <menu>
+    <separatorItem/>
+
     <scriptItem id="h.py.opmenu.tmksetlighttag">
-      <label>Set light tag</label>
-      <scriptPath>$HOME/scripts/first_script.py</scriptPath>
+        <expression>
+node = kwargs['node']
+if 'light' in node.type().name().lower():
+    return True
+return False
+        </expression>
+      <label>Set light group</label>
+      <!-- <scriptPath>$HOME/scripts/first_script.py</scriptPath> -->
+      <scriptCode>
+<![CDATA[
+import htmkmini.setlightgroup as mod 
+mod.main()
+]]></scriptCode>
     </scriptItem>
+
+    <separatorItem/>
+
+    <subMenu>
+        <expression>
+node = kwargs['node']
+if 'light' in node.type().name().lower():
+    return True
+return False
+        </expression>
+        <label>Set light group from existing...</label>
+
+    <scriptMenuStripDynamic id="h.py.opmenu.tmk.lightgroups">
+        <contentsScriptCode>
+<![CDATA[
+import os
+import hou
+            
+selecteditems = kwargs['items']
+node = kwargs['node']
+
+menuitems = []
+
+# lights = [i for i in selecteditems if 'light' in i.type().name().lower()]
+
+if 'light' in node.type().name().lower():
+    # collect tags from lights
+    lights = [ i for i in node.parent().allSubChildren() if 'light' in i.type().name().lower() ]
+    tags = []
+    for i in lights:
+        try:
+            tag = i.parm('xn__inputskarmalightlpetag_wcbff').eval()
+            if tag != '' and tag not in tags:
+                tags.append(tag)
+        except Exception as e:
+            print(e)
+
+        try:
+            tag = i.parm('xn__primvarsarnoldaov_t3ag').eval()
+            if tag != '' and tag not in tags:
+                tags.append(tag)
+        except Exception as e:
+                print(e)
+
+    for t in tags:
+        if t not in tags:
+            tags.append(t)
+
+    tags.sort()
+    for tag in tags:
+        menuitems.extend([tag, tag])
+
+return menuitems
+]]>
+        </contentsScriptCode>
+        <scriptCode>
+<![CDATA[
+import hou
+
+def setlightgroup(light, tag):
+    light.parm('xn__inputskarmalightlpetag_control_xpbff').set('set')
+    light.parm('xn__inputskarmalightlpetag_wcbff').set(tag)
+
+    try:
+        light.parm('arnoldaov_control').set('set')
+        light.parm('xn__primvarsarnoldaov_t3ag').set(tag)
+    except Exception as e:
+        pass
+
+selected_token = kwargs["selectedtoken"]
+selected_label = kwargs["selectedlabel"]
+
+nodes = kwargs['items']
+if selected_token:
+    for node in nodes:
+        setlightgroup(node, selected_token)
+]]>
+        </scriptCode>
+    </scriptMenuStripDynamic>
+
+    </subMenu>
+
+    <subMenu>
+        <expression>
+node = kwargs['node']
+if 'light' in node.type().name().lower():
+    return True
+return False
+        </expression>
+        <label>Set light group from predefined...</label>
+
+        <scriptMenuStripDynamic id="h.py.opmenu.tmk.lightgroups">
+            <contentsScriptCode>
+    <![CDATA[
+import hou
+            
+selecteditems = kwargs['items']
+node = kwargs['node']
+
+menuitems = []
+if 'light' in node.type().name().lower():
+    for i in range(1, 10):
+        tag = 'light_group_%d' % i
+        menuitems.extend([tag, tag])
+return menuitems
+    ]]>
+            </contentsScriptCode>
+            <scriptCode>
+    <![CDATA[
+import hou
+
+def setlightgroup(light, tag):
+    light.parm('xn__inputskarmalightlpetag_control_xpbff').set('set')
+    light.parm('xn__inputskarmalightlpetag_wcbff').set(tag)
+
+    try:
+        light.parm('arnoldaov_control').set('set')
+        light.parm('xn__primvarsarnoldaov_t3ag').set(tag)
+    except Exception as e:
+        pass
+
+selected_token = kwargs["selectedtoken"]
+selected_label = kwargs["selectedlabel"]
+
+nodes = kwargs['items']
+if selected_token:
+    for node in nodes:
+        setlightgroup(node, selected_token)
+    ]]>
+            </scriptCode>
+        </scriptMenuStripDynamic>
+
+    </subMenu>
   </menu>
 </menuDocument>
 

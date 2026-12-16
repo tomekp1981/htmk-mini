@@ -20,6 +20,18 @@
 <scriptCode><![CDATA[import htmkmini.setlightgroup as mod; mod.main()]]></scriptCode>
 </scriptItem>
 
+<scriptItem id="h.py.tmk_infoframe">
+<label>Info frame</label>
+<scriptCode><![CDATA[import htmkmini.infoframe as mod; mod.main()]]></scriptCode>
+</scriptItem>
+
+<separatorItem/>
+
+<scriptItem>
+<label>Refresh context menus</label>
+<scriptCode><![CDATA[import hou; hou.hscript("menurefresh");]]></scriptCode>
+</scriptItem>
+
 </subMenu>
 
 </menuBar>
