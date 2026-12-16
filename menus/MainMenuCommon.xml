@@ -32,6 +32,13 @@
 <scriptCode><![CDATA[import hou; hou.hscript("menurefresh");]]></scriptCode>
 </scriptItem>
 
+<separatorItem/>
+
+<scriptItem>
+<label>Updater</label>
+<scriptCode><![CDATA[import htmkmini.updater as mod; mod.main();]]></scriptCode>
+</scriptItem>
+
 </subMenu>
 
 </menuBar>
